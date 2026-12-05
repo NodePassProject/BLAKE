@@ -1,6 +1,6 @@
 # BLAKE
 
-Pure-Swift BLAKE2b and BLAKE3 hash functions, used by [Anywhere](https://github.com/NodePassProject/Anywhere).
+Pure-Swift BLAKE2b, BLAKE2s and BLAKE3 hash functions, used by [Anywhere](https://github.com/NodePassProject/Anywhere).
 No dependencies beyond Foundation.
 
 ## BLAKE2b
@@ -20,6 +20,21 @@ let mac = hasher.finalize()
 - Digest length: 1 to 64 bytes (`BLAKE2b.maximumDigestByteCount`), 64 by default.
 - Keyed mode: a key of 1 to 64 bytes (`BLAKE2b.maximumKeyByteCount`).
 
+## BLAKE2s
+
+```swift
+import BLAKE
+
+let digest = BLAKE2s.hash(data: message)
+
+var hasher = BLAKE2s(key: key, digestByteCount: 16)
+hasher.update(data: message)
+let mac = hasher.finalize()
+```
+
+- Digest length: 1 to 32 bytes (`BLAKE2s.maximumDigestByteCount`), 32 by default.
+- Keyed mode: a key of 1 to 32 bytes (`BLAKE2s.maximumKeyByteCount`).
+
 ## BLAKE3
 
 ```swift
@@ -38,7 +53,7 @@ let subkey = BLAKE3.deriveKey(context: "example 2026-01-01 session key", keyMate
 
 ## Incremental hashing
 
-Both hashers are value types. `update(data:)` accepts any `DataProtocol`, and
+All three hashers are value types. `update(data:)` accepts any `DataProtocol`, and
 `update(bufferPointer:)` takes an `UnsafeRawBufferPointer`. `finalize()` does not consume the
 hasher, so more data can be appended afterwards. `finalize(into:)` writes the output into a
 caller-owned buffer.
